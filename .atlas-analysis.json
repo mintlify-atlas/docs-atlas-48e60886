@@ -1,0 +1,83 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "ai-tool-elements",
+  "projectDescription": "A typed, vendor-neutral React component library that provides pre-built cards and a catalog of 1,000+ tool/connector definitions for AI agent UIs.",
+  "theme": "luma",
+  "primaryColor": "#6D5EF7",
+  "lightColor": "#EEF0FF",
+  "darkColor": "#3B30C4",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/tool-card",
+              "components/card-primitives"
+            ]
+          },
+          {
+            "group": "Tool Catalog",
+            "pages": [
+              "catalog/overview",
+              "catalog/using-catalog-tools",
+              "catalog/custom-tools",
+              "catalog/contributing-a-tool"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/styling-and-theming",
+              "guides/typescript-types",
+              "guides/contributing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API",
+            "pages": [
+              "api/tool-card-props",
+              "api/types",
+              "api/tool-catalog-exports"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "ToolCard React component built on shadcn/ui Card primitives",
+    "1,000+ pre-built typed tool/connector catalog entries as named exports",
+    "Tree-shakeable SVG brand logos via @thesvg/icons",
+    "Zero vendor lock-in — works with any AI agent backend",
+    "Full TypeScript types: Tool, ToolField, ToolImage, ToolCatalogItem",
+    "Support for custom tools via the Tool type — no global registry required",
+    "ESM + CJS dual-module build with bundled CSS"
+  ],
+  "publicApiSurface": [
+    "ToolCard",
+    "ToolCardProps",
+    "toolCatalog",
+    "Tool",
+    "ToolCatalogItem",
+    "ToolField",
+    "ToolImage",
+    "Named tool exports (e.g. Slack, Gmail, Notion, Stripe, Exa, ...)",
+    "ai-tool-elements/styles.css"
+  ]
+}

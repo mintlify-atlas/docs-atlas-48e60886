@@ -1,0 +1,57 @@
+---
+title: "ai-tool-elements: React UI for AI Agent Connectors"
+sidebarTitle: "Introduction"
+description: "ai-tool-elements is a typed, vendor-neutral React component library for rendering tool and connector cards in AI agent interfaces — no registry required."
+---
+
+`ai-tool-elements` is a composable React component library that gives you ready-to-render UI cards for AI agent tools and connectors. Instead of building your own card components every time you integrate a new service, you get a consistent, accessible `ToolCard` component, a catalog of 1,000+ pre-built integrations, and a `Tool` type that lets you define your own connectors with zero configuration.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="ToolCard Component" icon="rectangle-history">
+    A polished card built on shadcn/ui primitives — `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardAction`, and `CardFooter` — that renders any `Tool` object with an image, description, and typed fields.
+  </Card>
+  <Card title="1,000+ Pre-Built Connectors" icon="database">
+    The package ships a typed catalog of over 1,000 integrations, each available as a named export (`Gmail`, `Notion`, `Stripe`, and more) and included in the `toolCatalog` array for bulk rendering.
+  </Card>
+  <Card title="Tree-Shakeable SVG Logos" icon="leaf">
+    Connector logos are sourced from [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons) using exact subpath imports. Bundlers only include the icons for the connectors you actually import.
+  </Card>
+  <Card title="Zero Vendor Lock-In" icon="shield-check">
+    Cards and field definitions are entirely backend-agnostic. No connector service, no global registry, and no third-party account is required to render any tool card.
+  </Card>
+  <Card title="Full TypeScript Types" icon="code">
+    Public types — `Tool`, `ToolCatalogItem`, `ToolField`, `ToolImage`, and `ToolCardProps` — ship with the package. No separate `@types/` installation is needed.
+  </Card>
+  <Card title="Custom Tools via Tool Type" icon="file-code">
+    Define your own connector as a plain object literal using `as const satisfies Tool`. Pass it directly to `ToolCard` — no registration step, no schema compiler, no boilerplate.
+  </Card>
+</CardGroup>
+
+## How It Works
+
+The library is built around two pieces: the `Tool` type and the `ToolCard` component.
+
+A `Tool` is a plain, readonly TypeScript object that describes a connector. The only required fields are `id` and `name`. Everything else — `description`, `image`, and `fields` — is optional. An `image` can be either an inline SVG string (`{ type: "svg", content: "..." }`) or a hosted URL (`{ type: "url", src: "https://..." }`). Each entry in `fields` carries a `name`, optional `label`, optional `description`, and a `required` flag; `ToolCard` renders them automatically as a labelled list with **Required** / **Optional** badges.
+
+`ToolCard` is a generic React component that accepts any object that extends `Tool` as its `tool` prop, along with optional `actions` and `footer` slots for custom content. It delegates layout and styling to shadcn/ui `Card` primitives and applies Tailwind CSS classes from the bundled stylesheet.
+
+Every connector in the package catalog is both a typed named export and an entry in the exported `toolCatalog` array, so you can render a single tool, a hand-picked set, or the entire catalog from the same import.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Install the package and render your first tool cards in under five minutes.
+  </Card>
+  <Card title="ToolCard Component" icon="rectangle-history" href="/components/tool-card">
+    Explore every prop, slot, and styling option the ToolCard component exposes.
+  </Card>
+  <Card title="Connector Catalog" icon="database" href="/catalog/overview">
+    Browse all 1,000+ pre-built connectors available as named exports.
+  </Card>
+  <Card title="TypeScript Types" icon="code" href="/guides/typescript-types">
+    Learn how Tool, ToolField, ToolImage, and ToolCatalogItem work together.
+  </Card>
+</CardGroup>

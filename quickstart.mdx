@@ -1,47 +1,110 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with ai-tool-elements in 5 Minutes"
+sidebarTitle: "Quickstart"
+description: "Go from package installation to rendered AI agent tool cards in minutes — covers install, CSS setup, catalog rendering, named imports, and custom tools."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+This guide walks you through everything you need to display your first tool cards with `ai-tool-elements`. By the end you will have the package installed, styles loaded, and React components rendering both catalog connectors and a fully custom tool — all in under five minutes.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Install the package">
+    Add `ai-tool-elements` to your project using your preferred package manager.
 
-    ```bash
-    npm install your-package
+    <CodeGroup>
+      ```bash npm
+      npm install ai-tool-elements
+      ```
+
+      ```bash yarn
+      yarn add ai-tool-elements
+      ```
+
+      ```bash pnpm
+      pnpm add ai-tool-elements
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Import the bundled stylesheet">
+    The library ships Tailwind CSS as a pre-built stylesheet. Import it **once** in your application entry point or root layout so the styles are available globally. Without this import, cards will render without any visual styling.
+
+    ```tsx
+    import "ai-tool-elements/styles.css";
+    ```
+
+    In Next.js, add this line to `app/layout.tsx` (App Router) or `pages/_app.tsx` (Pages Router). In Vite, add it to `src/main.tsx`.
+  </Step>
+
+  <Step title="Render the full catalog">
+    Import `toolCatalog` and `ToolCard` to render all 1,000+ pre-built connectors at once. Each item in the array is a `ToolCatalogItem` with a stable `id` you can use as the React key.
+
+    ```tsx
+    import { ToolCard, toolCatalog } from "ai-tool-elements";
+    import "ai-tool-elements/styles.css";
+
+    export function Tools() {
+      return toolCatalog.map((tool) => (
+        <ToolCard key={tool.id} tool={tool} />
+      ));
+    }
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
+  <Step title="Render individual named imports">
+    Every catalog connector is also exported as a typed named constant. Import only the tools you need — your bundler will tree-shake everything else, including SVG logos that are not referenced.
+
+    ```tsx
+    import { Gmail, Notion, Stripe, ToolCard } from "ai-tool-elements";
+
+    export function Connectors() {
+      return (
+        <div>
+          {[Gmail, Notion, Stripe].map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+      );
+    }
     ```
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Add a custom tool">
+    You do not need to add anything to the package catalog to render your own connector. Create a plain object literal that satisfies the `Tool` type and pass it straight to `ToolCard`. The `fields` array is optional; when provided, `ToolCard` renders each field with its label, description, and a **Required** or **Optional** badge automatically.
+
+    ```tsx
+    import { ToolCard, type Tool } from "ai-tool-elements";
+
+    const MyWeatherAPI = {
+      id: "weather",
+      name: "Weather API",
+      description: "Fetch current and forecast weather data.",
+      fields: [
+        { name: "apiKey", label: "API Key", required: true },
+        { name: "units", label: "Units", description: "metric or imperial", required: false },
+      ],
+    } as const satisfies Tool;
+
+    export function WeatherCard() {
+      return <ToolCard tool={MyWeatherAPI} />;
+    }
     ```
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+<Note>
+  `ToolCard` renders `tool.fields` as a labelled list automatically. Each field shows its `label` (falling back to `name` when no label is set), an optional `description` line beneath it, and a **Required** or **Optional** badge aligned to the right. You do not need to build this layout yourself.
+</Note>
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+## What's Next
+
+<CardGroup cols={3}>
+  <Card title="ToolCard Component" icon="rectangle-history" href="/components/tool-card">
+    See every prop and slot the ToolCard component accepts, including `actions` and `footer`.
+  </Card>
+  <Card title="Connector Catalog" icon="database" href="/catalog/overview">
+    Browse all 1,000+ named connector exports available out of the box.
+  </Card>
+  <Card title="Custom Tools" icon="file-code" href="/catalog/custom-tools">
+    Learn how to define custom connectors with inline SVGs, hosted images, and typed fields.
+  </Card>
+</CardGroup>

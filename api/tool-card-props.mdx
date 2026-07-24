@@ -1,0 +1,105 @@
+---
+title: "ToolCard Props Reference"
+sidebarTitle: "ToolCard"
+description: "Complete props reference for ToolCard — a generic, typed React card that renders any Tool or connector with optional action and footer slots."
+---
+
+`ToolCard` is a generic React component that renders a tool or connector as a styled card. It accepts a `tool` prop plus optional `actions`, `footer`, and any props the underlying Card `div` accepts. The component displays the connector's logo, name, description, and configuration fields automatically from the shape of the `tool` object.
+
+## Signature
+
+```tsx
+function ToolCard<T extends Tool>(props: ToolCardProps<T>): JSX.Element
+```
+
+## Type Definition
+
+```ts
+type ToolCardProps<T extends Tool = Tool> = Omit<ComponentProps<"div">, "children"> & {
+  tool: T;
+  actions?: ReactNode;
+  footer?: ReactNode;
+};
+```
+
+## Props
+
+<ParamField path="tool" type="T extends Tool" required>
+  The connector data to display. All visual content — logo, name, description, and configuration fields — is derived from this object. Must satisfy the `Tool` type at minimum, but can be any supertype when the component is used with an explicit type parameter.
+</ParamField>
+
+<ParamField path="actions" type="ReactNode">
+  Content rendered in the card's top-right action slot, inline with the connector name. Useful for interactive controls such as a **Connect** or **Disconnect** button, an **Active** badge, or a toggle switch.
+</ParamField>
+
+<ParamField path="footer" type="ReactNode">
+  Content rendered in the card footer, below a top border that visually separates it from the main card body. Useful for metadata rows, last-sync timestamps, account identifiers, or secondary links.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class names passed to the underlying Card `div`. Merged with the component's own classes. Inherits from `ComponentProps<"div">`.
+</ParamField>
+
+<ParamField path="...props" type="HTMLAttributes<HTMLDivElement>">
+  Any valid `div` HTML attribute is forwarded directly to the Card container. This includes `data-*` attributes, `aria-*` accessibility attributes, event handlers such as `onClick`, inline `style`, and `id`.
+</ParamField>
+
+## Examples
+
+<CodeGroup>
+
+```tsx Minimal
+import { Slack, ToolCard } from "ai-tool-elements";
+
+<ToolCard tool={Slack} />
+```
+
+```tsx With actions
+import { Gmail, ToolCard } from "ai-tool-elements";
+
+<ToolCard
+  tool={Gmail}
+  actions={<button onClick={connect}>Connect</button>}
+/>
+```
+
+```tsx With footer
+import { Notion, ToolCard } from "ai-tool-elements";
+
+<ToolCard
+  tool={Notion}
+  footer={<small>Connected as workspace@example.com</small>}
+/>
+```
+
+```tsx With custom className
+import { Stripe, ToolCard } from "ai-tool-elements";
+
+<ToolCard tool={Stripe} className="col-span-2 border-2 border-purple-500" />
+```
+
+</CodeGroup>
+
+## Generic Typing
+
+`ToolCard` is fully generic over any type `T` that extends `Tool`. This means you can pass a richer subtype as the `tool` prop and TypeScript will track the additional properties through the component tree — for instance, accessing them inside `actions` or `footer` without a type cast.
+
+```tsx
+type TrackedTool = Tool & { readonly status: "active" | "inactive" };
+
+const MyTrackedTool: TrackedTool = {
+  id: "my-tool",
+  name: "My Tool",
+  status: "active",
+};
+
+// tool prop is typed as TrackedTool — tool.status is accessible in actions
+<ToolCard<TrackedTool>
+  tool={MyTrackedTool}
+  actions={<span>{MyTrackedTool.status}</span>}
+/>
+```
+
+<Tip>
+  When TypeScript can infer the type from the `tool` prop directly, the explicit `<TrackedTool>` type parameter is optional — inference handles it automatically.
+</Tip>
