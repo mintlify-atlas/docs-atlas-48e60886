@@ -15,7 +15,7 @@ function ToolCard<T extends Tool>(props: ToolCardProps<T>): JSX.Element
 ## Type Definition
 
 ```ts
-type ToolCardProps<T extends Tool = Tool> = Omit<ComponentProps<"div">, "children"> & {
+type ToolCardProps<T extends Tool = Tool> = Omit<ComponentProps<typeof Card>, "children"> & {
   tool: T;
   actions?: ReactNode;
   footer?: ReactNode;
@@ -37,11 +37,11 @@ type ToolCardProps<T extends Tool = Tool> = Omit<ComponentProps<"div">, "childre
 </ParamField>
 
 <ParamField path="className" type="string">
-  Additional CSS class names passed to the underlying Card `div`. Merged with the component's own classes. Inherits from `ComponentProps<"div">`.
+  Additional CSS class names passed to the underlying Card `div`. Merged with the component's own classes. Inherited from `ComponentProps<typeof Card>`.
 </ParamField>
 
-<ParamField path="...props" type="HTMLAttributes<HTMLDivElement>">
-  Any valid `div` HTML attribute is forwarded directly to the Card container. This includes `data-*` attributes, `aria-*` accessibility attributes, event handlers such as `onClick`, inline `style`, and `id`.
+<ParamField path="...props" type="ComponentProps<typeof Card>">
+  Any prop accepted by the underlying shadcn `Card` component is forwarded directly to it. This includes all standard `div` HTML attributes: `data-*` attributes, `aria-*` accessibility attributes, event handlers such as `onClick`, inline `style`, and `id`.
 </ParamField>
 
 ## Examples

@@ -1,5 +1,5 @@
 ---
-title: "Styling and Theming ai-tool-elements Cards"
+title: "Styling, Theming, and CSS Variables in ai-tool-elements"
 sidebarTitle: "Styling"
 description: "Learn how ai-tool-elements uses Tailwind CSS v4 internally and how to customize card appearance with className props and CSS custom properties."
 ---
@@ -83,18 +83,29 @@ The bundled stylesheet declares sensible light-mode defaults for all four variab
 
 ## Dark mode
 
-shadcn/ui supports dark mode through a `.dark` class on a parent element or through the `prefers-color-scheme` CSS media query. If you configure dark mode in your Tailwind setup and apply the `.dark` class to `<html>` or `<body>`, the card's CSS variables switch automatically — no additional configuration is required in ai-tool-elements itself.
-
-A typical Tailwind v4 dark-mode override looks like this:
+The bundled `styles.css` only declares light-mode defaults for the four CSS custom properties — it does not include a built-in dark-mode block. To support dark mode in your application, redefine the variables under your dark-mode selector or media query in your own stylesheet:
 
 ```css
+/* Using a .dark class toggled on <html> or <body> */
 .dark {
-  --card: #0f172a;
-  --card-foreground: #f8fafc;
-  --border: #1e293b;
-  --muted-foreground: #94a3b8;
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+}
+
+/* Or with the prefers-color-scheme media query */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --border: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+  }
 }
 ```
+
+Because all card colors are driven by these four CSS custom properties, a single override block covers every `ToolCard` on the page.
 
 ## Card dimensions
 

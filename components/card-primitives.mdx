@@ -1,5 +1,5 @@
 ---
-title: "Card Primitives for Building Custom Tool UIs"
+title: "Card Primitives: The shadcn/ui Components Behind ToolCard"
 sidebarTitle: "Card Primitives"
 description: "The shadcn/ui Card sub-components that power ToolCard internally — learn their structure to build fully custom tool card layouts."
 ---
@@ -41,21 +41,31 @@ The structure `ToolCard` builds from these primitives is straightforward. Here i
 ```tsx
 <Card>
   <CardHeader>
-    {/* 40×40 px logo image, rendered only when tool.image is set */}
+    {/* 40×40 px logo image — rendered only when tool.image is set */}
     <div>
       <CardTitle>{tool.name}</CardTitle>
-      <CardDescription>{tool.description}</CardDescription>
+      {/* CardDescription — rendered only when tool.description is set */}
+      {tool.description ? (
+        <CardDescription>{tool.description}</CardDescription>
+      ) : null}
     </div>
-    <CardAction>{actions}</CardAction>
+    {/* CardAction — rendered only when the actions prop is provided */}
+    {actions ? <CardAction>{actions}</CardAction> : null}
   </CardHeader>
-  <CardContent>
-    {/* tool.fields list — rendered only when tool.fields is non-empty */}
-  </CardContent>
-  <CardFooter>{footer}</CardFooter>
+
+  {/* CardContent — rendered only when tool.fields is non-empty */}
+  {tool.fields?.length ? (
+    <CardContent>
+      {/* field list items */}
+    </CardContent>
+  ) : null}
+
+  {/* CardFooter — rendered only when the footer prop is provided */}
+  {footer ? <CardFooter className="border-t">{footer}</CardFooter> : null}
 </Card>
 ```
 
-`CardAction` and `CardFooter` are only rendered when the `actions` and `footer` props are provided, respectively. `CardContent` is only rendered when `tool.fields` has at least one entry.
+`CardDescription`, `CardAction`, `CardContent`, and `CardFooter` are all conditionally rendered: `CardDescription` only when `tool.description` is set; `CardAction` only when `actions` is provided; `CardContent` only when `tool.fields` has at least one entry; `CardFooter` only when `footer` is provided.
 
 ## Customizing with className
 

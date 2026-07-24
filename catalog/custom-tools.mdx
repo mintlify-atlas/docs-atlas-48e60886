@@ -1,5 +1,5 @@
 ---
-title: "Define Custom Tools Without a Global Registry"
+title: "Define Custom Tools Without a Global Registry in React"
 sidebarTitle: "Custom Tools"
 description: "Create application-defined connectors using the Tool type and render them with ToolCard — no registration or global catalog required."
 ---
@@ -39,7 +39,7 @@ const acmeLogo = String.raw`
   </svg>
 `;
 
-const Acme: Tool = {
+const Acme = {
   id: "acme",
   name: "Acme",
   description: "A project-defined connector.",
@@ -52,7 +52,7 @@ const Acme: Tool = {
       required: true,
     },
   ],
-};
+} as const satisfies Tool;
 
 export function AcmeCard() {
   return <ToolCard tool={Acme} />;

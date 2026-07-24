@@ -109,11 +109,11 @@ type ToolCatalogItem = Tool;
 
 ## ToolCardProps
 
-`ToolCardProps` is the props type for the `ToolCard` component. It extends all standard `div` HTML attributes (except `children`, which is disallowed) and adds three component-specific props.
+`ToolCardProps` is the props type for the `ToolCard` component. It extends all props accepted by the underlying shadcn `Card` component (except `children`, which is disallowed) and adds three component-specific props.
 
 ```ts
 type ToolCardProps<T extends Tool = Tool> =
-  Omit<ComponentProps<"div">, "children"> & {
+  Omit<ComponentProps<typeof Card>, "children"> & {
     tool: T;
     actions?: ReactNode;
     footer?: ReactNode;
@@ -133,5 +133,5 @@ type ToolCardProps<T extends Tool = Tool> =
 </ResponseField>
 
 <Note>
-  `ToolCardProps` omits `children` from `ComponentProps<"div">` because `ToolCard` controls its own internal rendering. Passing `children` directly is not supported — use `actions` and `footer` for custom content slots instead.
+  `ToolCardProps` omits `children` from `ComponentProps<typeof Card>` because `ToolCard` controls its own internal rendering. Passing `children` directly is not supported — use `actions` and `footer` for custom content slots instead.
 </Note>
